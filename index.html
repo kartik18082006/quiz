@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Master | Learn & Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f7fa; color: #333; overflow-x: hidden; }
+
+        /* 1. Navbar Style */
+        nav {
+            background: #2c3e50;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        nav .logo { color: #fff; font-size: 1.5rem; font-weight: 600; text-decoration: none; }
+        nav .nav-links { list-style: none; display: flex; gap: 25px; }
+        nav .nav-links a { color: #ecf0f1; text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        nav .nav-links a:hover { color: #e67e22; }
+
+        /* 2. SEO Intro Section (Header) */
+        .seo-intro {
+            background: #fff;
+            padding: 60px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .intro-content { flex: 1; min-width: 300px; animation: fadeInUp 1s ease; }
+        .intro-content h1 { font-size: 2.5rem; color: #2c3e50; margin-bottom: 15px; }
+        .intro-content .highlight { color: #e67e22; border-bottom: 3px solid #e67e22; }
+        .intro-content p { font-size: 1.1rem; color: #7f8c8d; line-height: 1.6; }
+
+        .intro-image { flex: 1; min-width: 300px; text-align: right; }
+        .intro-image img {
+            max-width: 85%;
+            border-radius: 20px;
+            animation: float 3s ease-in-out infinite; /* Floating Animation */
+        }
+
+        /* 3. Category Section */
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        .section-title { margin-bottom: 40px; font-size: 2rem; color: #2c3e50; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.4s;
+            border-bottom: 5px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid #e67e22;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        .card .icon { font-size: 50px; margin-bottom: 20px; display: block; }
+
+        /* Quiz UI Area */
+        #quiz-section { display: none; padding: 50px 20px; }
+        .quiz-box {
+            background: white; max-width: 700px; margin: auto; padding: 40px;
+            border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        .option-btn {
+            display: block; width: 100%; padding: 15px; margin: 12px 0;
+            border: 2px solid #f0f0f0; border-radius: 12px; background: #fff;
+            cursor: pointer; transition: 0.3s; text-align: left; font-size: 1rem;
+        }
+        .option-btn:hover { background: #fff5ed; border-color: #e67e22; }
+        .option-btn.selected { background: #e67e22; color: white; border-color: #d35400; }
+        #next-btn {
+            width: 100%; padding: 15px; background: #27ae60; color: white;
+            border: none; border-radius: 12px; margin-top: 20px; cursor: pointer; font-size: 1.1rem; display: none;
+        }
+
+        /* 4. Footer Style */
+        footer {
+            background: #2c3e50; color: white; padding: 40px 8% 20px; margin-top: 80px;
+        }
+        .footer-content {
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-bottom: 30px;
+        }
+        .footer-logo h2 { color: #e67e22; margin-bottom: 10px; }
+        .copyright { text-align: center; border-top: 1px solid #34495e; padding-top: 20px; font-size: 0.9rem; }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .intro-image { text-align: center; order: -1; }
+            .intro-content { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">🚀 SEO Master</a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Tutorials</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+    <header class="seo-intro">
+        <div class="intro-content">
+            <h1>SEO એટલે <br><span class="highlight">Search Engine Optimization</span></h1>
+            <p>SEO એ તમારી વેબસાઇટને Google, Bing અને Yahoo જેવા સર્ચ એન્જિનમાં ઉપર લાવવાની એક કળા છે. નીચે આપેલા ટોપિક્સ પસંદ કરો અને તમારું ટેસ્ટ શરૂ કરો!</p>
+        </div>
+        <div class="intro-image">
+            <img src="seo1.jpg" alt="SEO Analysis">
+        </div>
+    </header>
+
+    <div class="container" id="main-menu">
+        <h2 class="section-title">ક્વિઝ માટે કેટેગરી પસંદ કરો</h2>
+        <div class="card-grid">
+            <div class="card" onclick="startQuiz('Basics')">
+                <span class="icon">💡</span>
+                <h3>Basics</h3>
+                <p>ફૂલ ફોર્મ અને પાયાની માહિતી</p>
+            </div>
+            <div class="card" onclick="startQuiz('On-Page')">
+                <span class="icon">📝</span>
+                <h3>On-Page</h3>
+                <p>Tags, Title અને Content SEO</p>
+            </div>
+            <div class="card" onclick="startQuiz('Off-Page')">
+                <span class="icon">🔗</span>
+                <h3>Off-Page</h3>
+                <p>Backlinks અને Social Signals</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-section">
+        <div class="quiz-box">
+            <h4 id="category-title" style="color: #e67e22;">Topic</h4>
+            <h3 id="question-text" style="margin: 20px 0;">Loading...</h3>
+            <div id="options-box"></div>
+            <button id="next-btn">આગળ વધો ➔</button>
+            
+            <div id="result-box" style="display:none; text-align: center;">
+                <h2 id="final-score" style="font-size: 2rem; color: #27ae60;"></h2>
+                <button onclick="location.reload()" style="margin-top:20px; padding:12px 25px; background: #2c3e50; color:white; border:none; border-radius:10px; cursor:pointer;">મેનૂમાં પાછા જાઓ</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>SEO Master</h2>
+                <p>શીખો, રમો અને ડિજિટલ માર્કેટિંગમાં માસ્ટર બનો.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p>Privacy Policy</p>
+                <p>Contact Us</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 SEO Master Class. All rights reserved. | બનાવાવનાર: તમારું નામ</p>
+        </div>
+    </footer>
+
+    <script>
+        const allQuestions = {
+            'Basics': [
+                { q: "SEO નું પૂરું નામ શું છે?", opts: ["Search Engine Optimizer", "Search Engine Optimization", "Sales Engine"], correct: 1 },
+                { q: "Google માં પ્રથમ પેજ પર આવવા માટે શું કરવું પડે?", opts: ["SEO", "Design", "Farming"], correct: 0 }
+            ],
+            'On-Page': [
+                { q: "<h1> ટેગ પેજમાં કેટલી વાર હોવો જોઈએ?", opts: ["ગમે તેટલી વાર", "ફક્ત ૧ વાર", "૩ વાર"], correct: 1 },
+                { q: "Meta Description ની આદર્શ લંબાઈ કેટલી?", opts: ["160 characters", "500 characters", "No limit"], correct: 0 }
+            ],
+            'Off-Page': [
+                { q: "Backlink કયા SEO નો ભાગ છે?", opts: ["On-Page", "Off-Page", "Technical"], correct: 1 },
+                { q: "Guest Posting થી શું મળે?", opts: ["Traffic & Links", "Design", "Database"], correct: 0 }
+            ]
+        };
+
+        let currentQuestions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        function startQuiz(category) {
+            document.getElementById('main-menu').style.display = 'none';
+            document.querySelector('.seo-intro').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            document.getElementById('category-title').innerText = "Topic: " + category;
+            
+            currentQuestions = allQuestions[category];
+            currentIdx = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedAnswer = null;
+            document.getElementById('next-btn').style.display = "none";
+            const qData = currentQuestions[currentIdx];
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = "";
+
+            qData.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.classList.add('option-btn');
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedAnswer = i;
+                    document.getElementById('next-btn').style.display = "block";
+                };
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        document.getElementById('next-btn').onclick = () => {
+            if(selectedAnswer === currentQuestions[currentIdx].correct) score++;
+            currentIdx++;
+            
+            if(currentIdx < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        };
+
+        function showResult() {
+            document.getElementById('question-text').style.display = 'none';
+            document.getElementById('options-box').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('final-score').innerText = "તમારો સ્કોર: " + score + " / " + currentQuestions.length;
+        }
+    </script>
+</body>
+</html>
